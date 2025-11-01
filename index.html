@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kia Kafaei | Automation Consultant</title>
+  <style>
+    :root { --accent: #9b5cff; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Roboto, sans-serif;
+      background-color: #0a0a0a;
+      color: #e0e0e0;
+      line-height: 1.6;
+    }
+    header { background-color: #111; display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5); }
+    header h1 { font-size: 1.3rem; color: var(--accent); letter-spacing: 1px; margin: 0; }
+    nav a { color: #ccc; margin-left: 1.5rem; text-decoration: none; transition: color 0.15s ease; }
+    nav a:hover { color: var(--accent); }
+    .hero { text-align: center; padding: 8rem 2rem; background: linear-gradient(180deg, #0a0a0a 0%, #111 100%); opacity: 0; transform: translateY(25px); transition: opacity 0.4s ease-out, transform 0.4s ease-out; }
+    .hero.visible { opacity: 1; transform: translateY(0); }
+    .hero h2 { font-size: 2.5rem; margin-bottom: 0.5rem; color: var(--accent); }
+    .hero p { font-size: 1.2rem; color: #bbb; max-width: 600px; margin: 0 auto; }
+    .btn { display: inline-block; padding: 0.8rem 1.2rem; border: 1px solid var(--accent); border-radius: 10px; text-decoration: none; color: var(--accent); font-weight: 600; letter-spacing: 0.3px; transition: transform 0.1s ease, background-color 0.15s ease, box-shadow 0.15s ease; box-shadow: 0 0 10px rgba(155, 92, 255, 0.2); }
+    .btn:hover { background-color: rgba(155, 92, 255, 0.08); transform: translateY(-1px); box-shadow: 0 0 18px rgba(155, 92, 255, 0.3); }
+    section { padding: 4rem 2rem; max-width: 900px; margin: auto; opacity: 0; transform: translateY(25px); transition: opacity 0.4s ease-out, transform 0.4s ease-out; }
+    section.visible { opacity: 1; transform: translateY(0); }
+    .articles { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 2rem; }
+    .article { background-color: #111; padding: 1.5rem; border-radius: 12px; box-shadow: 0 0 12px rgba(0, 0, 0, 0.4); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+    .article:hover { transform: translateY(-4px); box-shadow: 0 0 18px rgba(155, 92, 255, 0.3); }
+    .article h3 { margin-top: 0; color: var(--accent); }
+
+    /* Media Section Styling */
+    #media h2 { text-align: center; color: var(--accent); }
+    .media-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem; }
+    .media-item { background-color: #111; border-radius: 12px; overflow: hidden; box-shadow: 0 0 12px rgba(0, 0, 0, 0.4); transition: transform 0.15s ease, box-shadow 0.15s ease; text-align: center; }
+    .media-item:hover { transform: translateY(-4px); box-shadow: 0 0 18px rgba(155, 92, 255, 0.3); }
+    .media-item p { margin: 0; padding: 1rem; color: #bbb; font-size: 1rem; }
+    iframe { display: block; border: none; }
+
+    footer { text-align: center; padding: 1.5rem; background-color: #111; color: #777; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Kia Kafaei</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#articles">Articles</a>
+      <a href="#media">Media</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <h2>Automation Consultant & Power Platform Expert</h2>
+    <p>I help businesses streamline their workflows using Microsoft Power Platform and Dynamics 365.</p>
+    <div class="cta">
+      <a class="btn" href="mailto:hello@kiakafaei.com?subject=Consulting%20Inquiry">Hire Me</a>
+    </div>
+  </section>
+
+  <section id="articles">
+    <h2>Latest Articles</h2>
+    <div class="articles" id="articles-container"></div>
+  </section>
+
+  <section id="media">
+    <h2>Media</h2>
+    <div class="media-grid">
+      <div class="media-item">
+        <iframe width="100%" height="200" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Podcast Episode" allowfullscreen></iframe>
+        <p>Podcast: Automating with Power Platform</p>
+      </div>
+      <div class="media-item">
+        <iframe width="100%" height="200" src="https://www.youtube.com/embed/ysz5S6PUM-U" title="Video Presentation" allowfullscreen></iframe>
+        <p>Presentation: Power Automate Tips</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p style="text-align:center; color:#bbb; max-width:600px; margin:0 auto 2rem auto;">Let's get in touch! Whether you need Power Platform consulting, automation help, or just want to say hi—I'd love to hear from you.</p>
+    <form class="contact-form" action="mailto:hello@kiakafaei.com" method="post" enctype="text/plain">
+      <div style="display:flex; flex-direction:column; gap:1rem; max-width:500px; margin:auto;">
+        <input type="text" name="name" placeholder="Your Name" required style="padding:0.8rem; border-radius:8px; border:none; background-color:#111; color:#e0e0e0;">
+        <input type="email" name="email" placeholder="Your Email" required style="padding:0.8rem; border-radius:8px; border:none; background-color:#111; color:#e0e0e0;">
+        <textarea name="message" placeholder="Your Message" rows="5" required style="padding:0.8rem; border-radius:8px; border:none; background-color:#111; color:#e0e0e0;"></textarea>
+        <button type="submit" class="btn" style="align-self:center;">Send Message</button>
+      </div>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2025 Kia Kafaei. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const articles = [
+      { title: 'Automating Sales Workflows in Dynamics 365', description: 'Learn how automation can streamline repetitive sales tasks, improve accuracy, and free up time for strategic work.' },
+      { title: 'Power Automate vs. Logic Apps', description: 'A practical comparison for consultants and developers working in the Microsoft ecosystem.' },
+      { title: 'Integrating Power BI into Customer Service Dashboards', description: 'Step-by-step guide to embedding interactive analytics for better decision-making.' }
+    ];
+
+    const container = document.getElementById('articles-container');
+    articles.forEach(article => {
+      const div = document.createElement('div');
+      div.classList.add('article');
+      div.innerHTML = `<h3>${article.title}</h3><p>${article.description}</p>`;
+      container.appendChild(div);
+    });
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('nav a').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) targetElement.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Scroll animations using IntersectionObserver
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('section').forEach(section => {
+      observer.observe(section);
+    });
+  </script>
+</body>
+</html>
